@@ -59,6 +59,26 @@ select {
   animation-play-state: paused;
 }
 
+.woven-rule {
+  background-image: repeating-linear-gradient(
+    90deg,
+    #8c695d 0,
+    #8c695d 10px,
+    transparent 10px,
+    transparent 18px
+  );
+}
+
+.woven-rule-light {
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(252, 251, 245, 0.86) 0,
+    rgba(252, 251, 245, 0.86) 10px,
+    transparent 10px,
+    transparent 18px
+  );
+}
+
 @keyframes featuredReel {
   from {
     transform: translateX(0);
