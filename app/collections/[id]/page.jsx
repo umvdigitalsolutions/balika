@@ -1,209 +1,157 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ArrowLeft, ArrowRight, ShoppingBag } from "lucide-react";
+import { getCategoryBySlug } from "@/lib/data";
 
-const collections = {
-  banarasi: {
-    title: "Banarasi Silks",
-    image: "/1.png",
-    description:
-      "Handwoven Banarasi sarees with rich zari work, timeless detailing, and regal elegance for weddings and festive occasions.",
-    details: [
-      "Luxurious woven textures with traditional artistry",
-      "Perfect for weddings, celebrations, and statement dressing",
-      "A blend of heritage craftsmanship and boutique elegance",
-    ],
-    gallery: ["/1.png", "/2.png", "/3.png", "/4.png"],
-  },
-  cotton: {
-    title: "Everyday Cotton",
-    image: "/2.png",
-    description:
-      "Lightweight cotton sarees designed for graceful everyday wear, effortless comfort, and understated charm.",
-    details: [
-      "Breathable and easy to drape",
-      "Ideal for daily wear and casual elegance",
-      "Minimal, refined, and timelessly versatile",
-    ],
-    gallery: ["/2.png", "/3.png", "/4.png", "/5.png"],
-  },
-  silk: {
-    title: "Pure Silks",
-    image: "/3.png",
-    description:
-      "Elegant silk sarees crafted for special moments, festive occasions, and women who love refined luxury.",
-    details: [
-      "Rich texture with graceful fall",
-      "Ideal for festive and occasion wear",
-      "Classic sophistication with a modern boutique touch",
-    ],
-    gallery: ["/3.png", "/4.png", "/5.png", "/6.png"],
-  },
-  linen: {
-    title: "Linen Sarees",
-    image: "/4.png",
-    description:
-      "Contemporary linen sarees blending comfort, modern styling, and effortless sophistication.",
-    details: [
-      "Soft structure with elegant drape",
-      "Great for modern, minimal styling",
-      "Comfortable yet elevated for boutique dressing",
-    ],
-    gallery: ["/4.png", "/5.png", "/6.png", "/1.png"],
-  },
-  chiffon: {
-    title: "Chiffon Sarees",
-    image: "/5.png",
-    description:
-      "Soft and flowing chiffon sarees made for graceful movement, feminine elegance, and delicate styling.",
-    details: [
-      "Lightweight with beautiful flow",
-      "Perfect for elegant occasion dressing",
-      "Soft, graceful, and timelessly feminine",
-    ],
-    gallery: ["/5.png", "/6.png", "/1.png", "/2.png"],
-  },
-  kota: {
-    title: "Kota Sarees",
-    image: "/6.png",
-    description:
-      "Beautiful Kota sarees known for their airy feel, intricate craftsmanship, and understated beauty.",
-    details: [
-      "Lightweight and refined",
-      "Traditional craft with wearable elegance",
-      "Perfect for graceful festive and daytime looks",
-    ],
-    gallery: ["/6.png", "/1.png", "/2.png", "/3.png"],
-  },
-};
+export const dynamic = "force-dynamic";
+
+const money = new Intl.NumberFormat("en-IN", {
+  style: "currency",
+  currency: "INR",
+  maximumFractionDigits: 0,
+});
 
 export default async function CollectionDetailPage({ params }) {
   const { id } = await params;
-  const collection = collections[id];
+  const data = await getCategoryBySlug(id);
 
-  if (!collection) {
+  if (!data) {
     notFound();
   }
 
+  const { category, products } = data;
+
   return (
-    <main className="bg-[#fcf7f2] text-zinc-900">
-      <section className="mx-auto max-w-7xl px-6 py-14 md:px-10 lg:px-16">
+    <main className="bg-[#fcfbf5] text-[#404d38]">
+      <section className="mx-auto max-w-[1600px] px-6 py-10 md:px-10 lg:px-16">
         <Link
           href="/collections"
-          className="inline-flex items-center text-sm font-medium text-rose-700 hover:text-rose-800"
+          className="inline-flex items-center gap-2 text-sm font-bold uppercase tracking-[0.12em] text-[#8c695d] transition hover:text-[#404d38]"
         >
-          ← Back to Collections
+          <ArrowLeft size={17} />
+          Collections
         </Link>
 
-        <div className="mt-8 grid gap-10 lg:grid-cols-2 lg:items-center">
-          <div className="relative h-[420px] overflow-hidden rounded-[2rem] shadow-xl md:h-[520px]">
+        <div className="mt-7 grid gap-6 lg:grid-cols-[0.95fr_1.05fr] lg:items-stretch">
+          <div className="relative min-h-[380px] overflow-hidden rounded-[8px] bg-stone-100 md:min-h-[540px]">
             <Image
-              src={collection.image}
-              alt={collection.title}
+              src={category.image || "/balika-live/product-kota-doria.jpg"}
+              alt={category.name}
               fill
-              className="object-cover"
               priority
+              sizes="(max-width: 1024px) 100vw, 45vw"
+              className="object-cover"
             />
           </div>
 
-          <div>
-            <p className="text-sm font-semibold uppercase tracking-[0.28em] text-rose-700">
-              Balika Collection
+          <div className="flex flex-col justify-center rounded-[8px] bg-[#f5f4f0] p-6 md:p-10">
+            <p className="text-sm font-bold uppercase tracking-[0.16em] text-[#8c695d]">
+              Balika collection
             </p>
-            <h1 className="mt-4 text-4xl font-semibold md:text-5xl">
-              {collection.title}
+            <h1 className="mt-3 text-4xl font-semibold leading-tight md:text-6xl">
+              {category.name}
             </h1>
-            <p className="mt-6 text-base leading-8 text-zinc-700 md:text-lg">
-              {collection.description}
+            <p className="mt-5 max-w-2xl text-base leading-8">
+              {category.description}
             </p>
-
-            <div className="mt-8 space-y-4">
-              {collection.details.map((item) => (
-                <div
-                  key={item}
-                  className="flex items-start gap-3 rounded-2xl bg-white p-4 shadow-sm"
-                >
-                  <span className="mt-2 h-2.5 w-2.5 rounded-full bg-rose-700" />
-                  <p className="text-sm leading-7 text-zinc-700">{item}</p>
-                </div>
-              ))}
-            </div>
-
-            <div className="mt-8 flex flex-wrap gap-4">
-              <a
-                href="/#contact"
-                className="rounded-full bg-rose-700 px-7 py-3 text-sm font-semibold text-white shadow-lg shadow-rose-200 transition hover:bg-rose-800"
-              >
-                Enquire Now
-              </a>
+            <div className="mt-7 flex flex-wrap gap-3">
               <Link
-                href="/collections"
-                className="rounded-full border border-zinc-300 bg-white px-7 py-3 text-sm font-semibold text-zinc-900 transition hover:border-rose-400 hover:text-rose-700"
+                href="/shop#shop"
+                className="inline-flex min-h-11 items-center gap-2 rounded-[4px] bg-[#404d38] px-5 text-sm font-bold text-[#fcfbf5] transition hover:bg-[#2f3b29]"
               >
-                View More Collections
+                <ShoppingBag size={18} />
+                Shop all products
+              </Link>
+              <Link
+                href="/admin"
+                className="inline-flex min-h-11 items-center gap-2 rounded-[4px] border border-[#404d38] px-5 text-sm font-bold transition hover:bg-[#fcfbf5]"
+              >
+                Manage catalog
+                <ArrowRight size={17} />
               </Link>
             </div>
           </div>
         </div>
       </section>
 
-      <section className="bg-white">
-        <div className="mx-auto max-w-7xl px-6 py-16 md:px-10 lg:px-16">
-          <div className="rounded-[2rem] border border-zinc-200 bg-gradient-to-r from-[#fff7f2] to-[#fffdfb] p-8 md:p-12">
-            <p className="text-sm font-semibold uppercase tracking-[0.28em] text-rose-700">
-              Why This Collection
-            </p>
-            <h2 className="mt-4 text-3xl font-semibold md:text-4xl">
-              Crafted for Women Who Love Detail and Elegance
-            </h2>
-            <p className="mt-5 max-w-3xl text-base leading-8 text-zinc-700">
-              At Balika, every collection is designed to feel personal, graceful,
-              and expressive. This edit celebrates refined fabrics, timeless
-              silhouettes, and boutique styling that makes every moment feel
-              special.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-7xl px-6 py-16 md:px-10 lg:px-16">
-        <div className="flex items-end justify-between gap-6">
+      <section className="mx-auto max-w-[1600px] px-6 pb-16 md:px-10 lg:px-16">
+        <div className="mb-7 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
           <div>
-            <p className="text-sm font-semibold uppercase tracking-[0.28em] text-rose-700">
-              Product Gallery
+            <p className="text-sm font-bold uppercase tracking-[0.16em] text-[#8c695d]">
+              {products.length} products
             </p>
-            <h2 className="mt-3 text-3xl font-semibold md:text-4xl">
-              Explore This Collection
+            <h2 className="mt-2 text-4xl font-semibold">
+              Available in {category.name}
             </h2>
           </div>
+          <Link
+            href="/shop#cart"
+            className="inline-flex min-h-11 w-fit items-center gap-2 rounded-[4px] border border-[#404d38] px-5 text-sm font-bold transition hover:bg-[#f5f4f0]"
+          >
+            Review cart
+            <ArrowRight size={17} />
+          </Link>
         </div>
 
-        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {collection.gallery.map((image, index) => (
-            <div
-              key={`${collection.title}-${index}`}
-              className="group overflow-hidden rounded-[1.75rem] bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-xl"
+        {products.length ? (
+          <div className="grid gap-x-5 gap-y-8 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            {products.map((product) => (
+              <article key={product._id} className="group">
+                <Link href={`/product/${product.slug || product._id}`}>
+                  <div className="relative aspect-[3/4] overflow-hidden rounded-[8px] bg-stone-100">
+                    <Image
+                      src={product.images?.[0] || "/balika-live/product-kota-doria.jpg"}
+                      alt={product.name}
+                      fill
+                      sizes="(max-width: 768px) 100vw, 25vw"
+                      className="object-cover transition duration-500 group-hover:scale-105"
+                    />
+                  </div>
+                  <div className="pt-4">
+                    <div className="flex items-start justify-between gap-4">
+                      <h3 className="text-2xl font-semibold leading-tight">
+                        {product.name}
+                      </h3>
+                      {product.badge ? (
+                        <span className="rounded-[4px] bg-[#f5f4f0] px-2 py-1 text-xs font-bold">
+                          {product.badge}
+                        </span>
+                      ) : null}
+                    </div>
+                    <p className="mt-3 line-clamp-3 text-sm leading-6">
+                      {product.description}
+                    </p>
+                    <div className="mt-4 flex items-center justify-between gap-4">
+                      <p className="text-lg font-bold">
+                        {money.format(product.price)}
+                      </p>
+                      <span className="inline-flex items-center gap-1 text-sm font-bold">
+                        View
+                        <ArrowRight size={15} />
+                      </span>
+                    </div>
+                  </div>
+                </Link>
+              </article>
+            ))}
+          </div>
+        ) : (
+          <div className="rounded-[8px] border border-dashed border-[#8c695d] bg-[#f5f4f0] p-8 text-center">
+            <h3 className="text-2xl font-semibold">No products here yet</h3>
+            <p className="mx-auto mt-3 max-w-xl text-sm leading-6">
+              Add products to this category from the admin panel, or continue
+              browsing the full BaliKa catalog.
+            </p>
+            <Link
+              href="/shop"
+              className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-[4px] bg-[#404d38] px-5 text-sm font-bold text-[#fcfbf5] transition hover:bg-[#2f3b29]"
             >
-              <div className="relative h-80 overflow-hidden">
-                <Image
-                  src={image}
-                  alt={`${collection.title} gallery ${index + 1}`}
-                  fill
-                  className="object-cover transition duration-500 group-hover:scale-110"
-                />
-              </div>
-
-              <div className="p-5">
-                <p className="text-lg font-semibold text-zinc-900">
-                  {collection.title}
-                </p>
-                <p className="mt-2 text-sm text-zinc-600">
-                  Signature boutique styling with refined elegance and timeless appeal.
-                </p>
-              </div>
-            </div>
-          ))}
-        </div>
+              <ShoppingBag size={18} />
+              Open shop
+            </Link>
+          </div>
+        )}
       </section>
     </main>
   );

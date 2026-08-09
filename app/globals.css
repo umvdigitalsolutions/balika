@@ -1,97 +1,87 @@
 @import "tailwindcss";
 
-/* Brand Variables */
 :root {
-  --background: #fcf7f2;
-  --foreground: #1a1a1a;
-
-  --primary: #7a1e3a;
-  --secondary: #f3e8e2;
+  --background: #fcfbf5;
+  --foreground: #404d38;
+  --brand: #404d38;
 }
 
-/* Fonts from Next Layout */
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-karla);
+  --font-serif: var(--font-petrona);
 }
-
-/* Base Styling */
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-geist-sans), system-ui, sans-serif;
-}
-
-/* Smooth UI */
-* {
-  scroll-behavior: smooth;
-}
-
-/* Luxury Typography */
-h1, h2, h3, h4 {
-  letter-spacing: -0.02em;
-  font-weight: 600;
-}
-
-/* Image styling */
-img {
-  border-radius: 10px;
-}
-@keyframes fadeUp {
-  from {
-    opacity: 0;
-    transform: translateY(28px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: scale(0.96);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-@keyframes fadeUp {
-  from {
-    opacity: 0;
-    transform: translateY(28px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: scale(0.96);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-@import "tailwindcss";
 
 html {
+  max-width: 100%;
   scroll-behavior: smooth;
 }
 
-@keyframes fadeInUp {
+body {
+  max-width: 100%;
+  overflow-x: clip;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-karla), system-ui, sans-serif;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-petrona), Georgia, serif;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+.featured-reel {
+  max-width: 100%;
+  overflow: hidden;
+  contain: paint;
+}
+
+.featured-reel-track {
+  width: max-content;
+  animation: featuredReel 38s linear infinite;
+  will-change: transform;
+}
+
+.featured-reel:hover .featured-reel-track,
+.featured-reel:focus-within .featured-reel-track {
+  animation-play-state: paused;
+}
+
+@keyframes featuredReel {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .featured-reel {
+    overflow-x: auto;
+  }
+
+  .featured-reel-track {
+    animation: none;
+  }
+}
+
+@keyframes fadeUp {
   from {
     opacity: 0;
-    transform: translateY(35px);
+    transform: translateY(28px);
   }
   to {
     opacity: 1;
@@ -110,21 +100,6 @@ html {
   }
 }
 
-@keyframes floatCard {
-  0%,
-  100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-10px);
-  }
-}
-@import "tailwindcss";
-
-html {
-  scroll-behavior: smooth;
-}
-
 @keyframes fadeInUp {
   from {
     opacity: 0;
@@ -136,33 +111,23 @@ html {
   }
 }
 
-@keyframes fadeIn {
+@keyframes luxuryFade {
   from {
     opacity: 0;
-    transform: scale(0.985);
+    transform: translateY(24px);
   }
   to {
     opacity: 1;
-    transform: scale(1);
+    transform: translateY(0);
   }
 }
 
 @keyframes floatCard {
   0%,
   100% {
-    transform: translateY(0px);
+    transform: translateY(0);
   }
   50% {
-    transform: translateY(-12px);
-  }
-}
-
-@keyframes floatLuxury {
-  0%,
-  100% {
-    transform: rotateX(60deg) rotateZ(-24deg) translateY(0px);
-  }
-  50% {
-    transform: rotateX(60deg) rotateZ(-24deg) translateY(-14px);
+    transform: translateY(-10px);
   }
 }

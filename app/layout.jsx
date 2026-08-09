@@ -1,28 +1,30 @@
-import { Playfair_Display, Inter } from "next/font/google";
+import { Karla, Petrona } from "next/font/google";
 import "./globals.css";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 
-const playfair = Playfair_Display({
+const petrona = Petrona({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-playfair",
+  weight: ["500", "600", "700"],
+  variable: "--font-petrona",
 });
 
-const inter = Inter({
+const karla = Karla({
   subsets: ["latin"],
-  variable: "--font-inter",
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-karla",
 });
 
 export const metadata = {
-  title: "BaliKa",
-  description: "Keeping the craft alive",
+  title: "Balika Store",
+  description:
+    "Balika e-commerce storefront for sarees, fabrics, apparels, and lifestyle products.",
 };
 
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body className={`${playfair.variable} ${inter.variable} bg-[#fbf7f1] text-[#2d201b]`}>
+      <body className={`${petrona.variable} ${karla.variable}`}>
         <Header />
         {children}
         <Footer />

@@ -1,103 +1,110 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
 import Image from "next/image";
+import Link from "next/link";
+import { Menu, Search, ShieldCheck, ShoppingBag, X } from "lucide-react";
+
+const links = [
+  { href: "/", label: "Home" },
+  { href: "/shop", label: "Shop" },
+  { href: "/collections", label: "Collections" },
+  { href: "/about", label: "About" },
+  { href: "/contact", label: "Contact" },
+];
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-[#eadcc7] bg-[#fbf7f1]/90 backdrop-blur-md relative">
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-8 py-4">
-        <Link href="/" className="flex items-center">
+    <header className="sticky top-0 z-50 border-b border-[#d9d2b8] bg-[#fcfbf5]/95 text-[#404d38] backdrop-blur">
+      <div className="border-b border-[#d9d2b8] bg-[#8c695d] px-6 py-2 text-center text-[11px] font-bold uppercase tracking-[0.16em] text-white">
+        New arrivals just landed / Sign up for boutique updates
+      </div>
+
+      <div className="mx-auto grid max-w-[1600px] grid-cols-[1fr_auto_1fr] items-center gap-4 px-6 py-3 md:px-10 lg:px-16">
+        <nav className="hidden items-center gap-7 text-sm font-semibold md:flex">
+          {links.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              className="transition hover:text-[#8c695d]"
+            >
+              {link.label}
+            </Link>
+          ))}
+        </nav>
+
+        <button
+          type="button"
+          aria-label="Toggle menu"
+          aria-expanded={menuOpen}
+          onClick={() => setMenuOpen((open) => !open)}
+          className="inline-flex h-10 w-10 items-center justify-center rounded-[4px] border border-[#d9d2b8] bg-[#fcfbf5] md:hidden"
+        >
+          {menuOpen ? <X size={20} /> : <Menu size={20} />}
+        </button>
+
+        <Link href="/" className="flex shrink-0 items-center justify-center">
           <Image
             src="/bali.png"
-            alt="Balika Sarees"
-            width={140}
-            height={60}
+            alt="Balika"
+            width={154}
+            height={65}
             priority
-            className="h-auto w-[140px] transition duration-500 hover:opacity-90"
+            className="h-auto w-[132px] md:w-[154px]"
           />
         </Link>
 
-        <nav className="hidden md:flex items-center gap-10 text-[13px] uppercase tracking-[0.25em] text-[#5a463d]">
+        <div className="flex items-center justify-end gap-2">
           <Link
-            href="/"
-            className="group relative transition duration-300 hover:text-[#7a1e2e]"
+            href="/shop"
+            aria-label="Search products"
+            className="hidden h-10 w-10 items-center justify-center rounded-[4px] border border-transparent transition hover:border-[#d9d2b8] md:inline-flex"
           >
-            Home
-            <span className="absolute left-0 -bottom-1 h-[1px] w-0 bg-[#7a1e2e] transition-all duration-300 group-hover:w-full" />
+            <Search size={18} />
           </Link>
-
           <Link
-            href="/collections"
-            className="group relative transition duration-300 hover:text-[#7a1e2e]"
+            href="/shop"
+            className="inline-flex h-10 items-center gap-2 rounded-[4px] bg-[#404d38] px-4 text-sm font-bold text-[#fcfbf5] transition hover:bg-[#2f3b29]"
           >
-            Collections
-            <span className="absolute left-0 -bottom-1 h-[1px] w-0 bg-[#7a1e2e] transition-all duration-300 group-hover:w-full" />
+            <ShoppingBag size={17} />
+            Shop
           </Link>
-
           <Link
-            href="/about"
-            className="group relative transition duration-300 hover:text-[#7a1e2e]"
+            href="/admin"
+            aria-label="Admin panel"
+            className="hidden h-10 w-10 items-center justify-center rounded-[4px] border border-[#d9d2b8] transition hover:border-[#8c695d] md:inline-flex"
           >
-            About Us
-            <span className="absolute left-0 -bottom-1 h-[1px] w-0 bg-[#7a1e2e] transition-all duration-300 group-hover:w-full" />
+            <ShieldCheck size={17} />
           </Link>
-
-          <Link
-            href="/contact"
-            className="group relative transition duration-300 hover:text-[#7a1e2e]"
-          >
-            Contact
-            <span className="absolute left-0 -bottom-1 h-[1px] w-0 bg-[#7a1e2e] transition-all duration-300 group-hover:w-full" />
-          </Link>
-        </nav>
-
-        <div className="hidden md:flex items-center gap-4">
-          <Link
-            href="/collections"
-            className="rounded-full border border-[#cfb089] px-5 py-2 text-xs uppercase tracking-[0.25em] text-[#7a1e2e] transition duration-300 hover:bg-[#f5ebde]"
-          >
-            Explore
-          </Link>
-        </div>
-
-        {/* Mobile menu toggle */}
-        <div className="md:hidden flex items-center">
-          <button
-            aria-label="Toggle menu"
-            aria-expanded={menuOpen}
-            onClick={() => setMenuOpen(!menuOpen)}
-            className="inline-flex items-center justify-center p-2 rounded-md text-[#5a463d] hover:bg-[#f5ebde]"
-          >
-            {menuOpen ? (
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M18 6L6 18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                <path d="M6 6L18 18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            ) : (
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M3 12h18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                <path d="M3 6h18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                <path d="M3 18h18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            )}
-          </button>
         </div>
       </div>
 
-      {/* Mobile dropdown menu */}
-      <div className={`${menuOpen ? "block" : "hidden"} md:hidden absolute inset-x-0 top-full bg-white border-t border-[#eadcc7] z-40`}>
-        <div className="mx-auto max-w-7xl px-6 py-4 flex flex-col gap-3">
-          <Link href="/" onClick={() => setMenuOpen(false)} className="py-2 text-base text-[#5a463d]">Home</Link>
-          <Link href="/collections" onClick={() => setMenuOpen(false)} className="py-2 text-base text-[#5a463d]">Collections</Link>
-          <Link href="/about" onClick={() => setMenuOpen(false)} className="py-2 text-base text-[#5a463d]">About</Link>
-          <Link href="/contact" onClick={() => setMenuOpen(false)} className="py-2 text-base text-[#5a463d]">Contact</Link>
-          <Link href="/collections" onClick={() => setMenuOpen(false)} className="mt-2 inline-block rounded-full border border-[#cfb089] px-4 py-2 text-sm text-center text-[#7a1e2e]">Explore</Link>
+      {menuOpen ? (
+        <div className="border-t border-[#d9d2b8] bg-[#fcfbf5] md:hidden">
+          <nav className="mx-auto flex max-w-[1600px] flex-col gap-1 px-6 py-4">
+            {links.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                onClick={() => setMenuOpen(false)}
+                className="rounded-[4px] px-3 py-3 text-sm font-bold transition hover:bg-[#f5f4f0]"
+              >
+                {link.label}
+              </Link>
+            ))}
+            <Link
+              href="/admin"
+              onClick={() => setMenuOpen(false)}
+              className="mt-2 inline-flex items-center gap-2 rounded-[4px] border border-[#d9d2b8] px-3 py-3 text-sm font-bold"
+            >
+              <ShieldCheck size={17} />
+              Admin panel
+            </Link>
+          </nav>
         </div>
-      </div>
+      ) : null}
     </header>
   );
 }
